@@ -1,0 +1,17 @@
+{
+  "name": "fragnix",
+  "version": "2.0.0",
+  "description": "created by dXcm",
+  "main": "main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node node_modules/electron/cli.js ."
+  },
+  "author": "dresucas@dXcm",
+  "license": "ISC",
+  "dependencies": {
+    "electron": "^35.0.0",
+    "highlight.js": "^11.11.1",
+    "prismjs": "^1.30.0"
+  }
+}

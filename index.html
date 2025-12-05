@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FragniX | Lite</title>
+  <link rel="icon" href="assets/logo1.jpg" >
+  <link rel="stylesheet" href="base.css">
+
+  <!-- codemirror cdns -->
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.52.2/codemirror.min.css">
+</link>
+
+  <script type="text/javascript"
+  src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.52.2/codemirror.min.js">
+</script>
+<script type="text/javascript"
+  src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.52.2/mode/javascript/javascript.min.js">
+</script>
+<script type="text/javascript"
+  src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.52.2/mode/python/python.min.js">
+</script>
+<script type="text/javascript"
+  src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.52.2/mode/htmlmixed/htmlmixed.min.js">
+</script>
+<script type="text/javascript"
+  src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.52.2/mode/css/css.min.js">
+</script>
+</head>
+
+
+<body>
+<div class="header">
+  <style>
+    .menu {
+      display: flex;
+      background-color: rgba(0, 39, 31, 0);
+      padding: 10px;
+      max-width: fit-content;
+      border-radius: 5px;
+      font-family: comfortaa;
+      font-size: 13px;
+    }
+
+    .menu-item {
+      position: relative;
+      margin-right: 15px;
+      cursor: pointer;
+      color: rgb(169, 169, 169);
+      transition: color 0.3s ease;
+    }
+
+    .menu-item:hover .menu-item-text {
+      color: aquamarine;
+    }
+
+    .dropdown {
+      display: none;
+      position: absolute;
+      top: 100%;
+      width: 200px;
+      left: 0;
+      background-color: rgba(0, 39, 31, 0.9);
+      border-radius: 5px;
+      box-shadow: 0 0px 30px rgba(0, 0, 0, 1);
+      z-index: 100;
+    }
+
+
+    .dropdown-item {
+      padding: 8px 12px;
+      color: rgb(125, 125, 125);
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      transition: background-color 0.2s ease;
+    }
+
+    .dropdown-item:hover {
+      background-color: rgb(0, 0, 0);
+    }
+  </style>
+
+  <div class="menu">
+    <div class="menu-item" id="file">
+      <div class="menu-item-text">File</div>
+      <div class="dropdown">
+        <div class="dropdown-item">
+          <span class="name">New</span>
+          <span class="shortcut" style="color: rgba(0, 255, 204, 0.5);">Ctrl + N</span>
+        </div>
+        <div class="dropdown-item">
+          <span class="name">Open</span>
+          <span class="shortcut" style="color: rgba(0, 255, 204, 0.5);">Ctrl + O</span>
+        </div>
+        <div class="dropdown-item">
+          <span class="name">Save</span>
+          <span class="shortcut" style="color: rgba(0, 255, 204, 0.5);">Ctrl + S</span>
+        </div>
+        <div class="dropdown-item">
+          <span class="name">Save as</span>
+          <span class="shortcut" style="color: rgba(0, 255, 204, 0.5);">Ctrl + Shift + S</span>
+        </div>
+        <hr style="border-color: rgba(0, 255, 204, 0.5);">
+        <div class="dropdown-item">
+          <span class="name">Exit</span>
+          <span class="shortcut" style="color: rgba(0, 255, 204, 0.5);">Ctrl + Q</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-item" id="edit">
+      <div class="menu-item-text">Edit</div>
+      <div class="dropdown">
+        <div class="dropdown-item">
+          <span class="name">Cut</span>
+          <span class="shortcut" style="color: rgba(0, 255, 204, 0.5);">Ctrl + X</span>
+        </div>
+        <div class="dropdown-item">
+          <span class="name">Copy</span>
+          <span class="shortcut" style="color: rgba(0, 255, 204, 0.5);">Ctrl + C</span>
+        </div>
+        <div class="dropdown-item">
+          <span class="name">Paste</span>
+          <span class="shortcut" style="color: rgba(0, 255, 204, 0.5);">Ctrl + V</span>
+        </div>
+        <div class="dropdown-item">
+          <span class="name">Select all</span>
+          <span class="shortcut" style="color: rgba(0, 255, 204, 0.5);">Ctrl + A</span>
+        </div>
+        <div class="dropdown-item">
+          <span class="name">Delete</span>
+          <span class="shortcut" style="color: rgba(0, 255, 204, 0.5);">Delete</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-item" id="selection">
+      <div class="menu-item-text">Selection</div>
+      <div class="dropdown">
+        <div class="dropdown-item">
+          <span class="name">Select all</span>
+          <span class="shortcut" style="color: rgba(0, 255, 204, 0.5);">Ctrl + A</span>
+        </div>
+        <div class="dropdown-item">
+          <span class="name">Find</span>
+          <span class="shortcut" style="color: rgba(0, 255, 204, 0.5);">Ctrl + F</span>
+        </div>
+        <div class="dropdown-item">
+          <span class="name">Find next</span>
+          <span class="shortcut" style="color: rgba(0, 255, 204, 0.5);">F3</span>
+        </div>
+        <div class="dropdown-item">
+          <span class="name">Find previous</span>
+          <span class="shortcut" style="color: rgba(0, 255, 204, 0.5);">Shift + F3</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-item" id="view">
+      <div class="menu-item-text">View</div>
+      <div class="dropdown">
+        <div class="dropdown-item">
+          <span class="name">Zoom in</span>
+          <span class="shortcut" style="color: rgba(0, 255, 204, 0.5);">Ctrl + <span class="shortcut-plus">Shift</span> + <span class="shortcut-plus">+</span></span>
+        </div>
+        <div class="dropdown-item">
+          <span class="name">Zoom out</span>
+          <span class="shortcut" style="color: rgba(0, 255, 204, 0.5);">Ctrl + <span class="shortcut-minus">-</span></span>
+        </div>
+        <div class="dropdown-item">
+          <span class="name">Reset zoom</span>
+          <span class="shortcut" style="color: rgba(0, 255, 204, 0.5);">Ctrl + 0</span>
+        </div>
+        <div class="dropdown-item">
+          <span class="name">Toggle sidebar</span>
+          <span class="shortcut" style="color: rgba(0, 255, 204, 0.5);">Ctrl + Shift + B</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-item" id="find">
+      <div class="menu-item-text">Find</div>
+      <div class="dropdown">
+        <div class="dropdown-item">
+          <span class="name">Find</span>
+          <span class="shortcut" style="color: rgba(0, 255, 204, 0.5);">Ctrl + F</span>
+        </div>
+        <div class="dropdown-item">
+          <span class="name">Find next</span>
+          <span class="shortcut" style="color: rgba(0, 255, 204, 0.5);">F3</span>
+        </div>
+        <div class="dropdown-item">
+          <span class="name">Find previous</span>
+          <span class="shortcut" style="color: rgba(0, 255, 204, 0.5);">Shift + F3</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-item" id="help">
+      <div class="menu-item-text">Help</div>
+      <div class="dropdown">
+        <div class="dropdown-item">About</div>
+        <div class="dropdown-item">Documentation</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let openDropdown = null;
+    document.querySelectorAll('.menu-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const dropdown = item.querySelector('.dropdown');
+        if (dropdown) {
+          if (openDropdown && openDropdown !== dropdown) {
+            openDropdown.style.display = 'none';
+          }
+          const isVisible = dropdown.style.display === 'block';
+          dropdown.style.display = isVisible ? 'none' : 'block';
+          if (!isVisible) {
+            dropdown.style.opacity = '0';
+            requestAnimationFrame(() => {
+              dropdown.style.opacity = '1';
+              dropdown.style.transition = 'none';
+              dropdown.style.transform = 'translateY(-10%)';
+              requestAnimationFrame(() => {
+                dropdown.style.transition = 'transform 0.2s cubic-bezier(0.68, -0.55, 0.27, 1.55)';
+                dropdown.style.transform = 'translateY(3%)';
+              });
+            });
+          }
+          openDropdown = isVisible ? null : dropdown;
+        }
+      });
+    });
+  </script>
+
+    <input type="text" class="search-bar" placeholder="Search...">
+  </div>
+</div>
+
+<div class="left">
+  <div class="sidebtns" id="sidebtns">
+    <button class="sidebtn" id="run">&#x52;&#x75;&#x6E;</button>
+    <button class="sidebtn" id="compile">&#x43;&#x6F;&#x6D;&#x70;&#x69;&#x6C;&#x65;</button>
+    <button class="sidebtn" id="save">&#x53;&#x61;&#x76;&#x65;</button>
+  </div>
+</div>
+
+
+<div id="codearea" ></div>
+<script>
+    CodeMirror(document.querySelector('#codearea'), {
+        lineNumbers: true,
+        tabSize: 4,
+        value: '',
+        mode: 'python',
+
+        theme: 'transparent',
+        lineWrapping: true,
+        viewportMargin: Infinity,
+        height: '100%',
+        width: '100%',
+    });
+</script>
+
+
+<script>
+    const codeArea = document.querySelector('#codearea');
+    const elementsToHide = document.querySelectorAll('.header, .left, .menu-item, .search-bar, .sidebtns');
+    let zKeyPressed = false;
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Shift') {
+            zKeyPressed = true;
+        }
+    });
+
+    document.addEventListener('keyup', event => {
+        if (event.key === 'Shift') {
+            zKeyPressed = false;
+        }
+    });
+
+    codeArea.addEventListener('mouseover', () => {
+        if (zKeyPressed) {
+            document.body.style.transition = 'background-color 0.7s ease';
+            document.body.style.backgroundImage = 'none';
+            document.body.style.backgroundColor = 'rgba(.5,.5,.5)';
+            codeArea.style.transition = 'width 0.5s ease, height 0.7s ease';
+            codeArea.style.width = '95vw';
+            codeArea.style.height = '95vh';
+            codeArea.style.backdropFilter = 'blur(40px)';
+            codeArea.style.border = '1px solid rgba(255, 255, 255, 0.3)';
+            elementsToHide.forEach(element => element.style.display = 'none');
+        }
+    });
+
+    codeArea.addEventListener('mouseout', () => {
+        if (zKeyPressed) {
+            document.body.style.transition = 'background-color 0.7s ease';
+            document.body.style.backgroundColor = 'rgb(0, 30, 24)';
+            codeArea.style.transition = 'width 0.7s ease, height 0.7s ease';
+            codeArea.style.width = '70%';
+            codeArea.style.height = '85%';
+            codeArea.style.border = '1px solid rgba(255, 255, 255, 0)';
+            elementsToHide.forEach(element => element.style.display = '');
+        }
+    });
+</script>
+
+
+
+<!-- side panel management script -->
+<script>
+document.addEventListener('mousemove', (event) => {
+  const sidebtns = document.getElementById('sidebtns');
+  const threshold = window.innerWidth * 0.3;
+
+  const left = event.clientX <= 100 ? '-10px' : '-110px';
+  sidebtns.style.transition = 'left 0.3s ease';
+  sidebtns.style.left = left;
+
+});
+
+</script>
+
+
+<script src="background.js"></script>
+<!-- <script>
+  const tabsContainer = document.querySelector('.tabsContainer');
+let tabCount = 0;
+
+function createTab() {
+  tabCount++;
+  const tab = document.createElement('div');
+  tab.className = 'tab';
+  tab.style.cursor = 'pointer';
+  tab.style.position = 'relative';
+  tab.style.left = '12vw';
+  tab.style.top = '13px';
+  tab.style.backdropFilter = 'blur(40px)';
+  tab.style.display = 'inline-block';
+  tab.style.marginRight = '10px';
+  tab.style.backgroundColor = 'transparent';
+  tab.style.color = 'gray';
+  tab.style.fontFamily = 'Calibri';
+  tab.style.padding = '2px';
+  tab.textContent = `page ${tabCount}`;
+  tab.style.fontSize = '15px';
+  tab.dataset.target = `content${tabCount}`;
+  tab.style.borderRadius = '3px';
+  tab.style.transition = 'background-color 0.2s ease';
+  tab.onmouseover = () => tab.style.backgroundColor = 'rgba(0, 103, 68, 0.683)';
+  tab.onmouseout = () => tab.style.backgroundColor = 'transparent';
+
+  tab.onmousedown = () => {
+    const activeTab = document.querySelector('.activeTab');
+    if (activeTab) {
+      activeTab.classList.remove('activeTab');
+      activeTab.style.borderBottom = 'none';
+      activeTab.style.color = 'gray';
+    }
+    tab.classList.add('activeTab');
+    tab.style.borderBottom = '2px solid rgba(0,103,68,1)';
+    tab.style.color = 'aquamarine';
+  };
+
+  const contentDiv = document.createElement('div');
+  contentDiv.className = 'content';
+  contentDiv.style.width = '75vw';
+  contentDiv.style.height = '85vh';
+  contentDiv.style.backgroundColor = 'transparent';
+  contentDiv.style.backdropFilter = 'blur(40px)';
+  contentDiv.style.position = 'absolute';
+  contentDiv.style.top = '55%';
+  contentDiv.style.left = '50%';
+  contentDiv.style.boxShadow = '0px 0px 60px 0px rgba(0,0,0,01)';
+  contentDiv.style.borderRadius = '10px';
+  contentDiv.style.transform = 'translate(-50%, -50%)';
+  contentDiv.style.display = 'none';
+  contentDiv.id = `content${tabCount}`;
+
+  const textArea = document.createElement('textarea');
+  textArea.id = `textarea`;
+  
+  textArea.style.width = '100%';
+  textArea.style.height = '100%';
+  textArea.style.fontFamily = 'Comfortaa';
+  textArea.style.backgroundSize = 'cover';
+  textArea.style.backgroundColor = 'transparent';
+  textArea.style.backdropFilter = 'blur(40px)';
+  textArea.style.color = 'white';
+  textArea.style.border = 'none';
+  textArea.style.borderRadius = '10px';
+  textArea.style.resize = 'none';
+  textArea.style.outline = 'none';
+  textArea.style.padding = '10px';
+  textArea.style.fontSize = '16px';
+
+  contentDiv.appendChild(textArea);
+
+  const closeButton = document.createElement('button');
+  closeButton.textContent = 'x';
+  closeButton.style.backgroundColor = 'transparent';
+  closeButton.onmouseover = () => closeButton.style.color = 'red';
+  closeButton.onmouseout = () => closeButton.style.color = 'inherit';
+  closeButton.onclick = () => {
+    tab.remove();
+    contentDiv.remove();
+  };
+
+  tab.appendChild(closeButton);
+  tabsContainer.appendChild(tab);
+  document.body.appendChild(contentDiv);
+
+  tab.onclick = () => {
+    document.querySelectorAll('.content').forEach(div => div.style.display = 'none');
+    contentDiv.style.display = 'block';
+  };
+}
+
+const addTabButton = document.createElement('button');
+addTabButton.textContent = '+';
+addTabButton.style.position = 'fixed';
+addTabButton.style.bottom = '20px';
+addTabButton.style.right = '20px';
+addTabButton.style.width = '40px';
+addTabButton.style.height = '40px';
+addTabButton.style.borderRadius = '50%';
+addTabButton.style.backgroundColor = 'rgba(0, 103, 68, 0.683)';
+addTabButton.style.color = 'white';
+addTabButton.style.fontSize = '24px';
+addTabButton.style.cursor = 'pointer';
+addTabButton.onclick = createTab;
+
+document.body.insertBefore(addTabButton, tabsContainer);
+
+</script> -->
+</body>
+</html>
